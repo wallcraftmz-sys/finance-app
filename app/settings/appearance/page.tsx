@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useMoniqTheme } from "@/components/theme/ThemeProvider";
 
 const accentColors = [
-  { id: "orange", name: "Оранжевый", color: "#f59e0b" },
+  { id: "orange", name: "Оранжевый", color: "#f6aa38" },
   { id: "blue", name: "Синий", color: "#3b82f6" },
   { id: "purple", name: "Фиолетовый", color: "#a855f7" },
   { id: "green", name: "Зелёный", color: "#22c55e" },
@@ -23,8 +23,8 @@ export default function AppearancePage() {
     <main
       style={{
         minHeight: "100vh",
-        background: dark ? "#0a0a0a" : "#f5f5f7",
-        color: dark ? "#ffffff" : "#171717",
+        background: "var(--moniq-bg)",
+        color: "var(--moniq-text)",
         padding: "40px 20px",
         fontFamily: "Arial, sans-serif",
       }}
@@ -51,7 +51,7 @@ export default function AppearancePage() {
         <section
           style={{
             marginTop: 30,
-            background: dark ? "#19191f" : "#ffffff",
+            background: "var(--moniq-card)",
             padding: 24,
             borderRadius: 20,
           }}
@@ -76,7 +76,7 @@ export default function AppearancePage() {
                     value === "dark" ? "#ffffff" : "#171717",
                   border:
                     theme === value
-                      ? "2px solid var(--moniq-accent, #f59e0b)"
+                      ? "2px solid var(--moniq-accent, #f6aa38)"
                       : "2px solid transparent",
                   fontWeight: 700,
                 }}
@@ -90,7 +90,7 @@ export default function AppearancePage() {
         <section
           style={{
             marginTop: 20,
-            background: dark ? "#19191f" : "#ffffff",
+            background: "var(--moniq-card)",
             padding: 24,
             borderRadius: 20,
           }}
@@ -114,7 +114,7 @@ export default function AppearancePage() {
                   background: item.color,
                   border:
                     accent === item.id
-                      ? "3px solid " + (dark ? "#ffffff" : "#171717")
+                      ? "3px solid " + ("var(--moniq-text)")
                       : "3px solid transparent",
                   cursor: "pointer",
                   fontSize: 22,

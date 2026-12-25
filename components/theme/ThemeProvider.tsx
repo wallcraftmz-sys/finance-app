@@ -15,7 +15,7 @@ type ThemeContextType = {
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
 const colors: Record<Accent, string> = {
-  orange: "#f59e0b",
+  orange: "#f6aa38",
   blue: "#3b82f6",
   purple: "#a855f7",
   green: "#22c55e",

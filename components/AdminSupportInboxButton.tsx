@@ -4,6 +4,7 @@ import { useMoniqI18n } from "@/lib/moniq-language";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import MoniqIcon from "./MoniqIcon";
 
 export default function AdminSupportInboxButton() {
   const { msg } = useMoniqI18n();
@@ -39,52 +40,12 @@ export default function AdminSupportInboxButton() {
   }, []);
 
   return (
-    <button
+    <button type="button" className="moniq-tool-button"
       onClick={() => router.push("/admin/support")}
       title={msg("Вопросы поддержки")}
-      aria-label={msg("Открыть вопросы поддержки")}
-      style={{
-        position: "fixed",
-        right: 20,
-        bottom: 170,
-        width: 58,
-        height: 58,
-        borderRadius: "999px",
-        border: "none",
-        background: "linear-gradient(135deg, #ef4444 0%, #f97316 100%)",
-        color: "#fff",
-        fontSize: 24,
-        cursor: "pointer",
-        boxShadow: "0 14px 30px rgba(0,0,0,0.35)",
-        zIndex: 9999,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      ❗
-      {count > 0 && (
-        <span
-          style={{
-            position: "absolute",
-            top: -4,
-            right: -4,
-            minWidth: 22,
-            height: 22,
-            borderRadius: 999,
-            background: "#fff",
-            color: "#111827",
-            fontSize: 12,
-            fontWeight: 700,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0 6px",
-          }}
-        >
-          {count > 99 ? "99+" : count}
-        </span>
-      )}
+      aria-label={msg("Открыть вопросы поддержки")}>
+      <MoniqIcon name="inbox" width={21} height={21}/>
+      {count > 0 && <span className="moniq-tool-count">{count > 99 ? "99+" : count}</span>}
     </button>
   );
 }

@@ -51,8 +51,8 @@ export default function LoginPage() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(180deg, #0b0b0f 0%, #111111 100%)",
-        color: "white",
+        background: "var(--moniq-bg)",
+        color: "var(--moniq-text)",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -62,9 +62,9 @@ export default function LoginPage() {
     >
       <div
         style={{
-          width: "390px",
-          background: "#17171c",
-          border: "1px solid #26262b",
+          width: "100%", maxWidth: "430px",
+          background: "var(--moniq-card)",
+          border: "1px solid var(--moniq-border)",
           borderRadius: "22px",
           padding: "22px",
         }}
@@ -83,9 +83,9 @@ export default function LoginPage() {
             style={{
               padding: "14px",
               borderRadius: "14px",
-              border: "1px solid #333",
-              background: "#111114",
-              color: "white",
+              border: "1px solid var(--moniq-border)",
+              background: "var(--moniq-input)",
+              color: "var(--moniq-text)",
             }}
           />
 
@@ -97,9 +97,9 @@ export default function LoginPage() {
             style={{
               padding: "14px",
               borderRadius: "14px",
-              border: "1px solid #333",
-              background: "#111114",
-              color: "white",
+              border: "1px solid var(--moniq-border)",
+              background: "var(--moniq-input)",
+              color: "var(--moniq-text)",
             }}
           />
 
@@ -124,7 +124,7 @@ export default function LoginPage() {
             style={{
               width: "100%",
               padding: "14px",
-              background: "linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)",
+              background: "var(--moniq-accent)",
               border: "none",
               borderRadius: "16px",
               fontWeight: 800,

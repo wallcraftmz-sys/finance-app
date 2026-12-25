@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useMoniqI18n } from "@/lib/moniq-language";
 import { usePathname } from "next/navigation";
+import MoniqIcon, { type MoniqIconName } from "./MoniqIcon";
 
-const links = [
-  { href: "/dashboard", label: "Главная", icon: "⌂" },
-  { href: "/analytics", label: "Аналитика", icon: "▥" },
-  { href: "/goals", label: "Цели", icon: "◎" },
-  { href: "/income", label: "Доходы", icon: "+" },
-  { href: "/expenses", label: "Расходы", icon: "−" },
+const links: { href: string; label: string; icon: MoniqIconName }[] = [
+  { href: "/dashboard", label: "Главная", icon: "home" },
+  { href: "/analytics", label: "Аналитика", icon: "analytics" },
+  { href: "/goals", label: "Цели", icon: "goals" },
+  { href: "/income", label: "Доходы", icon: "income" },
+  { href: "/expenses", label: "Расходы", icon: "expenses" },
 ];
 
 export default function BottomNav() {
@@ -17,72 +18,18 @@ export default function BottomNav() {
   const { msg } = useMoniqI18n();
 
   return (
-    <nav
-      aria-label={msg("Основная навигация")}
-      style={{
-        position: "fixed",
-        bottom: "max(12px, env(safe-area-inset-bottom))",
-        left: "50%",
-        transform: "translateX(-50%)",
-        width: "calc(100% - 24px)",
-        maxWidth: 430,
-        display: "grid",
-        gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-        background: "var(--moniq-card)",
-        border: "1px solid var(--moniq-border)",
-        borderRadius: 20,
-        overflow: "hidden",
-        boxShadow: "0 8px 30px rgba(0,0,0,0.15)",
-        zIndex: 100,
-      }}
-    >
+    <nav className="moniq-dock" aria-label={msg("Основная навигация")}>
       {links.map((link) => {
-        const active =
-          pathname === link.href ||
-          pathname.startsWith(link.href + "/");
-
+        const active = pathname === link.href || pathname.startsWith(link.href + "/");
         return (
           <Link
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            style={{
-              minWidth: 0,
-              padding: "10px 1px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 3,
-              color: active
-                ? "var(--moniq-accent)"
-                : "var(--moniq-muted)",
-              background: active
-                ? "var(--moniq-input)"
-                : "transparent",
-              textDecoration: "none",
-            }}
+            className="moniq-dock-link"
           >
-            <span
-              aria-hidden="true"
-              style={{
-                fontSize: 22,
-                lineHeight: 1,
-                fontWeight: 700,
-              }}
-            >
-              {link.icon}
-            </span>
-
-            <span
-              style={{
-                fontSize: 10,
-                fontWeight: active ? 700 : 500,
-                whiteSpace: "nowrap",
-              }}
-            >
-              {msg(link.label)}
-            </span>
+            <span className="moniq-dock-icon"><MoniqIcon name={link.icon} width={23} height={23}/></span>
+            <span className="moniq-dock-label">{msg(link.label)}</span>
           </Link>
         );
       })}

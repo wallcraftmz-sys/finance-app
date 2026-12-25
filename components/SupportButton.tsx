@@ -3,6 +3,7 @@
 import { useMoniqI18n } from "@/lib/moniq-language";
 
 import { useRouter } from "next/navigation";
+import MoniqIcon from "./MoniqIcon";
 import { useEffect, useState } from "react";
 
 export default function SupportButton() {
@@ -39,49 +40,12 @@ export default function SupportButton() {
   }, []);
 
   return (
-    <button
+    <button type="button" className="moniq-tool-button"
       onClick={() => router.push("/support")}
-      style={{
-        position: "fixed",
-        right: 20,
-        bottom: 170,
-        width: 56,
-        height: 56,
-        borderRadius: "999px",
-        border: "none",
-        background: "linear-gradient(135deg, #3b82f6, #60a5fa)",
-        color: "#fff",
-        fontSize: 22,
-        cursor: "pointer",
-        boxShadow: "0 10px 25px rgba(0,0,0,0.3)",
-        zIndex: 9999,
-      }}
       title={msg("Поддержка")}
-    >
-      💬
-
-      {count > 0 && (
-        <span
-          style={{
-            position: "absolute",
-            top: -4,
-            right: -4,
-            minWidth: 22,
-            height: 22,
-            borderRadius: 999,
-            background: "#fff",
-            color: "#111",
-            fontSize: 12,
-            fontWeight: 700,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0 6px",
-          }}
-        >
-          {count > 99 ? "99+" : count}
-        </span>
-      )}
+      aria-label={msg("Поддержка")}>
+      <MoniqIcon name="support" width={21} height={21}/>
+      {count > 0 && <span className="moniq-tool-count">{count > 99 ? "99+" : count}</span>}
     </button>
   );
 }

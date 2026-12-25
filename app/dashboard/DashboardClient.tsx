@@ -4,6 +4,8 @@
 import { useMoniqI18n } from "@/lib/moniq-language";
 
 import BottomNav from "@/components/BottomNav";
+import MoniqTools from "@/components/MoniqTools";
+import MoniqIcon from "@/components/MoniqIcon";
 import { formatTransactionDate } from "@/lib/transaction-date";
 
 import Link from "next/link";
@@ -250,415 +252,119 @@ export default function DashboardClient({
       : 0;
 
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        background: "var(--moniq-bg)",
-        color: "var(--moniq-text)",
-        display: "flex",
-        justifyContent: "center",
-        fontFamily: "Inter, sans-serif",
-        padding: "20px 0 96px",
-      }}
-    >
-      <div
-        style={{
-          width: "390px",
-          padding: "18px",
-          borderRadius: "24px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "18px",
-          }}
-        >
+    <main style={{
+      minHeight: "100dvh", background: "var(--moniq-bg)", color: "var(--moniq-text)",
+      display: "flex", justifyContent: "center", padding: "10px 0 var(--moniq-dock-clearance)",
+    }}>
+      <div className="moniq-screen moniq-dashboard">
+        <header className="moniq-screen-header">
           <div>
-            <div style={{ fontSize: "13px", color: "var(--moniq-muted)", marginBottom: "4px" }}>
-              Moniq
-            </div>
-            <h1 style={{ fontSize: "28px", margin: 0, fontWeight: 700 }}>
-              {msg("Главная")}
-            </h1>
+            <div className="moniq-brand">moniq.</div>
+            <h1>{msg("Главная")}</h1>
           </div>
-
-          <details style={{ position: "relative" }}>
-            <summary
-              aria-label={msg("Открыть меню")}
-              style={{
-                listStyle: "none",
-                cursor: "pointer",
-                width: 44,
-                height: 44,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 14,
-                border: "1px solid var(--moniq-border)",
-                background: "var(--moniq-card)",
-                color: "var(--moniq-text)",
-                fontSize: 26,
-                fontWeight: 700,
-              }}
-            >
-              ⋯
-            </summary>
-
-            <div
-              style={{
-                position: "absolute",
-                top: 52,
-                right: 0,
-                width: 220,
-                background: "var(--moniq-card)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: 16,
-                padding: 10,
-                zIndex: 50,
-                boxShadow: "0 16px 40px rgba(0,0,0,0.45)",
-              }}
-            >
-              <Link
-                href="/settings"
-                style={{
-                  display: "block",
-                  padding: 12,
-                  color: "var(--moniq-text)",
-                  textDecoration: "none",
-                  fontWeight: 600,
-                }}
-              >
-                {msg("⚙ Настройки")}
-              </Link>
-
-              <button
-                onClick={handleLogout}
-                style={{
-                  display: "block",
-                  width: "100%",
-                  padding: 12,
-                  border: "none",
-                  borderTop: "1px solid #34343c",
-                  background: "transparent",
-                  color: "var(--moniq-text)",
-                  textAlign: "left",
-                  fontSize: 16,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                {msg("↪ Выйти из аккаунта")}
-              </button>
-            </div>
-          </details>
-        </div>
-
-        <section
-          style={{
-            background: "linear-gradient(145deg, var(--moniq-accent) -180%, var(--moniq-card) 75%)",
-            border: "1px solid var(--moniq-accent)",
-            borderRadius: "24px",
-            padding: "22px",
-            marginBottom: "16px",
-            boxShadow: "0 20px 40px rgba(0,0,0,0.35)",
-          }}
-        >
-          <div style={{ color: "var(--moniq-muted)", fontSize: "13px", marginBottom: "8px" }}>
-            {msg("Текущий остаток")}
+          <div className="moniq-utility">
+            <div id="moniq-utility-slot" className="moniq-utility-slot"><MoniqTools /></div>
+            <details style={{ position: "relative" }}>
+              <summary className="moniq-tool-button" aria-label={msg("Открыть меню")} style={{ listStyle: "none" }}>
+                <MoniqIcon name="settings" width={21} height={21}/>
+              </summary>
+              <div style={{
+                position: "absolute", top: 48, right: 0, width: 205,
+                background: "var(--moniq-card)", border: "1px solid var(--moniq-border)",
+                borderRadius: 14, padding: 6, zIndex: 50, boxShadow: "var(--moniq-dock-shadow)"
+              }}>
+                <Link href="/settings" style={{ display: "block", padding: 12, color: "var(--moniq-text)", textDecoration: "none", fontWeight: 600 }}>
+                  {msg("⚙ Настройки")}
+                </Link>
+                <button onClick={handleLogout} style={{ display: "block", width: "100%", padding: 12, border: "none", borderTop: "1px solid var(--moniq-border)", background: "transparent", color: "var(--moniq-text)", textAlign: "left", cursor: "pointer", fontWeight: 600 }}>
+                  {msg("↪ Выйти из аккаунта")}
+                </button>
+              </div>
+            </details>
           </div>
+        </header>
 
-          <div
-            style={{
-              fontSize: "40px",
-              fontWeight: 800,
-              letterSpacing: "-1px",
-              marginBottom: "16px",
-            }}
-          >
-            {convertedBalance !== null ? formatMoney(convertedBalance, primaryCurrency) : msg("Курс валют недоступен")}
-          </div>
-
-          <div style={{
-            color: "var(--moniq-muted)",
-            fontSize: "12px",
-            marginBottom: "16px",
-          }}>
+        <section className="moniq-balance">
+          <div className="moniq-balance-label">{msg("Текущий остаток")}</div>
+          <div className="moniq-balance-value">{convertedBalance !== null ? formatMoney(convertedBalance, primaryCurrency) : "—"}</div>
+          <div className="moniq-balance-footnote">
             {exchangeRates
               ? msg("Конвертация по курсу ECB от {date}", { date: formatTransactionDate(exchangeRates.date, locale) })
               : msg("Не удалось получить курсы ECB")}
           </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "10px",
-              marginBottom: "16px",
-            }}
-          >
-            <div
-              style={{
-                background: "var(--moniq-input)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: "16px",
-                padding: "12px",
-              }}
-            >
-              <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
-                {msg("Зарезервировано")}
-              </div>
-              <div style={{ fontSize: "18px", fontWeight: 700 }}>
-                {convertedReserved !== null
-                  ? formatMoney(convertedReserved, primaryCurrency)
-                  : "—"}
-              </div>
+          <div className="moniq-accounts">
+            <div>
+              <div className="moniq-balance-label">{msg("Доступно")}</div>
+              <div className="moniq-amount" style={{color:"var(--moniq-accent-text)"}}>{convertedAvailable !== null ? formatMoney(convertedAvailable, primaryCurrency) : "—"}</div>
             </div>
-
-            <div
-              style={{
-                background: "var(--moniq-input)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: "16px",
-                padding: "12px",
-              }}
-            >
-              <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
-                {msg("Доступно")}
-              </div>
-              <div style={{ fontSize: "18px", fontWeight: 700, color: "#c4a0ff" }}>
-                {convertedAvailable !== null
-                  ? formatMoney(convertedAvailable, primaryCurrency)
-                  : "—"}
-              </div>
+            <div>
+              <div className="moniq-balance-label">{msg("Зарезервировано")}</div>
+              <div className="moniq-amount">{convertedReserved !== null ? formatMoney(convertedReserved, primaryCurrency) : "—"}</div>
             </div>
           </div>
-
-          <div className="moniq-mobile-stats" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px" }}>
-            <div
-              style={{
-                background: "var(--moniq-input)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: "18px",
-                padding: "10px 8px",
-              }}
-            >
-              <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
-                {msg("Доход")}
+          <div className="moniq-flows">
+            <div>
+              <span className="moniq-flow-icon" style={{color:"var(--moniq-positive)"}}><MoniqIcon name="arrow-down" width={20} height={20}/></span>
+              <div style={{minWidth:0}}>
+                <div className="moniq-balance-label">{msg("Доход")}</div>
+                <div className="moniq-amount" style={{fontSize:16,color:"var(--moniq-positive)"}}>{convertedIncome !== null ? formatMoney(convertedIncome, primaryCurrency) : "—"}</div>
               </div>
-              <div style={{ fontWeight: 700, fontSize: "16px" }}>{convertedIncome !== null ? formatMoney(convertedIncome, primaryCurrency) : "—"}</div>
             </div>
-
-            <div
-              style={{
-                background: "var(--moniq-input)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: "18px",
-                padding: "10px 8px",
-              }}
-            >
-              <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
-                {msg("Расход")}
-              </div>
-              <div style={{ fontWeight: 700, fontSize: "16px" }}>{convertedExpense !== null ? formatMoney(convertedExpense, primaryCurrency) : "—"}</div>
-            </div>
-
-            <div
-              style={{
-                background: "var(--moniq-input)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: "18px",
-                padding: "10px 8px",
-              }}
-            >
-              <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
-                {msg("Баланс")}
-              </div>
-              <div style={{ fontWeight: 700, fontSize: "16px", color: "#fbbf24" }}>
-                {convertedBalance !== null ? formatMoney(convertedBalance, primaryCurrency) : msg("Курс валют недоступен")}
+            <div>
+              <span className="moniq-flow-icon"><MoniqIcon name="arrow-up" width={20} height={20}/></span>
+              <div style={{minWidth:0}}>
+                <div className="moniq-balance-label">{msg("Расход")}</div>
+                <div className="moniq-amount" style={{fontSize:16}}>{convertedExpense !== null ? formatMoney(convertedExpense, primaryCurrency) : "—"}</div>
               </div>
             </div>
           </div>
         </section>
 
-        <section
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "12px",
-            marginBottom: "16px",
-          }}
-        >
-          <Link href="/income" style={{ textDecoration: "none" }}>
-            <div
-              style={{
-                background: "var(--moniq-card)",
-                border: "1px solid var(--moniq-border)",
-                borderRadius: "20px",
-                padding: "16px",
-                color: "var(--moniq-text)",
-              }}
-            >
-              <div style={{ fontSize: "13px", color: "var(--moniq-muted)", marginBottom: "6px" }}>
-                {msg("Быстрое действие")}
-              </div>
-              <div style={{ fontSize: "18px", fontWeight: 700 }}>{msg("Доходы")}</div>
-            </div>
-          </Link>
+        <div className="moniq-actions">
+          <Link className="moniq-action" href="/income"><MoniqIcon name="income" width={19} height={19}/>{msg("Доходы")}</Link>
+          <Link className="moniq-action moniq-action--primary" href="/expenses/new"><MoniqIcon name="expenses" width={19} height={19}/>{msg("+ Расход")}</Link>
+        </div>
 
-          <Link href="/expenses/new" style={{ textDecoration: "none" }}>
-            <div
-              style={{
-                background: "var(--moniq-accent)",
-                borderRadius: "20px",
-                padding: "16px",
-                color: "#111",
-              }}
-            >
-              <div style={{ fontSize: "13px", opacity: 0.8, marginBottom: "6px" }}>
-                {msg("Быстрое действие")}
-              </div>
-              <div style={{ fontSize: "18px", fontWeight: 800 }}>{msg("+ Расход")}</div>
-            </div>
-          </Link>
-        </section>
-
-        <section
-          style={{
-            background: "var(--moniq-card)",
-            border: "1px solid var(--moniq-border)",
-            borderRadius: "22px",
-            padding: "18px",
-            marginBottom: "16px",
-          }}
-        >
+        <section className="moniq-section">
           {!goal ? (
             <>
-              <div style={{ fontSize: "16px", fontWeight: 700, marginBottom: "10px" }}>
-                {msg("Финансовая цель")}
-              </div>
-              <div style={{ color: "var(--moniq-muted)", fontSize: "14px", marginBottom: "12px" }}>
-                {msg("У тебя пока нет цели. Создай её, чтобы видеть прогресс прямо на главной.")}
-              </div>
-
-              <Link href="/goals/new" style={{ textDecoration: "none" }}>
-                <button
-                  style={{
-                    width: "100%",
-                    padding: "12px",
-                    background: "linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)",
-                    border: "none",
-                    borderRadius: "14px",
-                    fontWeight: 800,
-                    color: "#111",
-                    cursor: "pointer",
-                  }}
-                >
-                  {msg("+ Создать цель")}
-                </button>
-              </Link>
+              <h2 className="moniq-section-title">{msg("Финансовая цель")}</h2>
+              <p style={{ color: "var(--moniq-muted)", fontSize: 14, marginBottom: 12 }}>{msg("У тебя пока нет цели. Создай её, чтобы видеть прогресс прямо на главной.")}</p>
+              <Link className="moniq-action moniq-action--primary" href="/goals/new">{msg("+ Создать цель")}</Link>
             </>
           ) : (
             <>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: "10px",
-                  marginBottom: "10px",
-                  alignItems: "center",
-                }}
-              >
-                <div style={{ fontSize: "16px", fontWeight: 700 }}>{goal.title}</div>
-                <div style={{ fontSize: "13px", color: "var(--moniq-muted)" }}>
-                  {`${formatGoalMoney(goalSaved)} / ${formatGoalMoney(goalTarget)}`}
-                </div>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:10, marginBottom:14, flexWrap:"wrap"}}>
+                <Link href="/goals" className="moniq-section-title" style={{margin:0,color:"var(--moniq-text)",textDecoration:"none"}}>{goal.title}</Link>
+                <span style={{color:"var(--moniq-muted)",fontSize:12, overflowWrap:"anywhere"}}>{formatGoalMoney(goalSaved)} / {formatGoalMoney(goalTarget)}</span>
               </div>
-
-              <div
-                style={{
-                  height: "10px",
-                  background: "#26262b",
-                  borderRadius: "999px",
-                  overflow: "hidden",
-                  marginBottom: "8px",
-                }}
-              >
-                <div
-                  style={{
-                    width: `${goalPercent}%`,
-                    height: "100%",
-                    background: "linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%)",
-                  }}
-                />
+              <div role="progressbar" aria-label={goal.title} aria-valuenow={Math.max(0,goalPercent)} aria-valuemin={0} aria-valuemax={100} style={{height:8,background:"var(--moniq-input)",borderRadius:8,overflow:"hidden",marginBottom:8}}>
+                <div style={{width: `${Math.max(0,goalPercent)}%`,height:"100%",background:"var(--moniq-accent)",borderRadius:8}}/>
               </div>
-
-              <div style={{ color: "var(--moniq-muted)", fontSize: "12px" }}>
-                {msg("Прогресс:")} {goalPercent}%
-              </div>
+              <div style={{color:"var(--moniq-muted)",fontSize:12}}>{msg("Прогресс:")} {goalPercent}%</div>
             </>
           )}
         </section>
 
-        <section
-          style={{
-            background: "var(--moniq-card)",
-            border: "1px solid var(--moniq-border)",
-            borderRadius: "22px",
-            padding: "18px",
-            marginBottom: "16px",
-          }}
-        >
-          <div style={{ fontSize: "16px", fontWeight: 700, marginBottom: "12px" }}>
-            {msg("Последние расходы")}
-          </div>
-
+        <section className="moniq-section">
+          <h2 className="moniq-section-title">{msg("Последние расходы")}</h2>
           {latestExpenses.length === 0 ? (
-            <div style={{ color: "var(--moniq-muted)", fontSize: "14px" }}>{msg("Пока расходов нет")}</div>
+            <p style={{color:"var(--moniq-muted)",fontSize:14,margin:0}}>{msg("Пока расходов нет")}</p>
           ) : (
-            <div style={{ display: "grid", gap: "10px" }}>
+            <div>
               {latestExpenses.map((item) => (
-                <div
-                  key={item.id}
-                  style={{
-                    background: "var(--moniq-input)",
-                    border: "1px solid var(--moniq-border)",
-                    borderRadius: "18px",
-                    padding: "14px",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: "10px",
-                      marginBottom: "6px",
-                    }}
-                  >
-                    <div style={{ fontWeight: 700 }}>{msg(item.category)}</div>
-                    <div style={{ fontWeight: 700, color: "#fbbf24" }}>
-                      {formatMoney(item.amount, item.currency)}
-                    </div>
+                <div key={item.id} className="moniq-transaction-row">
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:10}}>
+                    <strong style={{fontSize:14}}>{msg(item.category)}</strong>
+                    <strong style={{fontSize:15,fontVariantNumeric:"tabular-nums",textAlign:"right"}}>{formatMoney(item.amount,item.currency)}</strong>
                   </div>
-
-                  <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
-                    {formatTransactionDate(item.date, locale)}
-                  </div>
-
-                  {item.note ? (
-                    <div style={{ color: "#c8c8ce", fontSize: "13px", marginBottom: "10px" }}>
-                      {item.note}
-                    </div>
-                  ) : null}
+                  <div style={{color:"var(--moniq-muted)",fontSize:12,marginTop:4}}>{formatTransactionDate(item.date,locale)}</div>
+                  {item.note && <div style={{color:"var(--moniq-muted)",fontSize:13,marginTop:4,overflowWrap:"anywhere"}}>{item.note}</div>}
                 </div>
               ))}
             </div>
           )}
         </section>
-
         <BottomNav />
       </div>
     </main>
