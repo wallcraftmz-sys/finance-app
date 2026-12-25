@@ -169,7 +169,7 @@ export default function ExpenseForm({ expense }: { expense?: Expense }) {
             style={{
               padding: "12px",
               borderRadius: "10px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
             }}
@@ -182,7 +182,7 @@ export default function ExpenseForm({ expense }: { expense?: Expense }) {
             style={{
               padding: "12px",
               borderRadius: "10px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
             }}
@@ -203,7 +203,7 @@ export default function ExpenseForm({ expense }: { expense?: Expense }) {
             style={{
               padding: "12px",
               borderRadius: "10px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
               resize: "none",

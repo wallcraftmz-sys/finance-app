@@ -60,9 +60,9 @@ export default function NewGoalPage() {
     >
       <div
         style={{
-          width: "390px",
+          width: "100%", maxWidth: "430px",
           background: "var(--moniq-card)",
-          border: "1px solid #26262b",
+          border: "1px solid var(--moniq-border)",
           borderRadius: "22px",
           padding: "22px",
         }}
@@ -80,7 +80,7 @@ export default function NewGoalPage() {
             style={{
               padding: "14px",
               borderRadius: "14px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
             }}
@@ -94,7 +94,7 @@ export default function NewGoalPage() {
             style={{
               padding: "14px",
               borderRadius: "14px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
             }}

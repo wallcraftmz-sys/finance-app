@@ -123,7 +123,7 @@ export default function AssistantPage() {
           minHeight: 0,
           display: "flex",
           flexDirection: "column",
-          padding: "16px 14px 88px",
+          padding: "16px 14px var(--moniq-dock-clearance)",
           boxSizing: "border-box",
         }}
       >

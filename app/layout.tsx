@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#171719",
 };
 
 export default async function RootLayout({
@@ -38,8 +38,7 @@ export default async function RootLayout({
           <ServiceWorkerRegister />
           <ThemeProvider>
             <UpdateNotice />
-            {children}
-            <FloatingButtonsServer />
+            <FloatingButtonsServer>{children}</FloatingButtonsServer>
           </ThemeProvider>
         </MoniqLanguageProvider>
       </body>

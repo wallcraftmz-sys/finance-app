@@ -6,6 +6,7 @@ import { useMoniqI18n } from "@/lib/moniq-language";
 import TransactionFilters from "@/components/TransactionFilters";
 import { dateForInput, formatTransactionDate } from "@/lib/transaction-date";
 import BottomNav from "@/components/BottomNav";
+import MoniqTools from "@/components/MoniqTools";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -93,23 +94,24 @@ export default function ExpensesPage() {
         display: "flex",
         justifyContent: "center",
         fontFamily: "Inter, sans-serif",
-        padding: "20px 0 90px",
+        padding: "10px 0 var(--moniq-dock-clearance)",
       }}
     >
       <div
         style={{
-          width: "390px",
+          width: "100%",
+          maxWidth: "510px",
+          minWidth: 0,
           padding: "18px",
-          borderRadius: "24px",
         }}
       >
-        <h1 style={{ fontSize: "28px", marginBottom: "20px" }}>{msg("Расходы")}</h1>
+        <header className="moniq-screen-header"><h1>{msg("Расходы")}</h1><div id="moniq-utility-slot" className="moniq-utility-slot"><MoniqTools /></div></header>
 
         <div
           style={{
             background: "var(--moniq-card)",
-            border: "1px solid #26262b",
-            borderRadius: "22px",
+            border: "1px solid var(--moniq-border)",
+            borderRadius: "19px",
             padding: "18px",
             marginBottom: "16px",
           }}
@@ -127,9 +129,9 @@ export default function ExpensesPage() {
               padding: "14px",
               background: "var(--moniq-accent)",
               border: "none",
-              borderRadius: "18px",
+              borderRadius: "15px",
               fontWeight: 800,
-              color: "var(--moniq-card)",
+              color: "#20170d",
               cursor: "pointer",
               marginBottom: "16px",
             }}
@@ -141,8 +143,8 @@ export default function ExpensesPage() {
         <div
           style={{
             background: "var(--moniq-card)",
-            border: "1px solid #26262b",
-            borderRadius: "22px",
+            border: "1px solid var(--moniq-border)",
+            borderRadius: "19px",
             padding: "18px",
           }}
         >
@@ -169,8 +171,8 @@ export default function ExpensesPage() {
                   key={item.id}
                   style={{
                     background: "var(--moniq-input)",
-                    border: "1px solid #24242a",
-                    borderRadius: "18px",
+                    border: "1px solid var(--moniq-border)",
+                    borderRadius: "15px",
                     padding: "14px",
                   }}
                 >
@@ -184,7 +186,7 @@ export default function ExpensesPage() {
                     }}
                   >
                     <div style={{ fontWeight: 700 }}>{msg(item.category)}</div>
-                    <div style={{ fontWeight: 700, color: "var(--moniq-accent)" }}>
+                    <div style={{ fontWeight: 700, color: "var(--moniq-accent-text)" }}>
                       {new Intl.NumberFormat(locale, {
                         style: "currency",
                         currency: item.currency || "EUR",
@@ -220,7 +222,7 @@ export default function ExpensesPage() {
                     onClick={() => handleDelete(item.id)}
                     style={{
                       background: "var(--moniq-input)",
-                      border: "1px solid #2f2f36",
+                      border: "1px solid var(--moniq-border)",
                       color: "var(--moniq-text)",
                       borderRadius: "12px",
                       padding: "8px 12px",

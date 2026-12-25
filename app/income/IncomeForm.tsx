@@ -122,7 +122,7 @@ export default function IncomeForm({ income }: { income?: Income }) {
             style={{
               padding: "12px",
               borderRadius: "10px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
             }}
@@ -135,7 +135,7 @@ export default function IncomeForm({ income }: { income?: Income }) {
             style={{
               padding: "12px",
               borderRadius: "10px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
             }}
@@ -160,7 +160,7 @@ export default function IncomeForm({ income }: { income?: Income }) {
             style={{
               padding: "12px",
               borderRadius: "10px",
-              border: "1px solid #333",
+              border: "1px solid var(--moniq-border)",
               background: "var(--moniq-input)",
               color: "var(--moniq-text)",
               resize: "none",

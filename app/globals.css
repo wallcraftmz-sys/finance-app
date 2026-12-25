@@ -29,31 +29,188 @@ body {
 
 :root,
 :root[data-theme="dark"] {
-  --moniq-bg: #0a0a0a;
-  --moniq-card: #19191f;
-  --moniq-input: #24242b;
-  --moniq-text: #ffffff;
-  --moniq-muted: #a1a1aa;
-  --moniq-border: #303039;
-  --moniq-accent: #f59e0b;
+  --moniq-bg: #171719;
+  --moniq-card: #202023;
+  --moniq-input: #2a2a2e;
+  --moniq-text: #f7f5f2;
+  --moniq-muted: #b0ada9;
+  --moniq-border: #38383c;
+  --moniq-accent: #f6aa38;
+  --moniq-accent-text: var(--moniq-accent);
+  --moniq-positive: #8dcea8;
+  --moniq-negative: #f1a4a0;
+  --moniq-dock-bg: rgba(32, 32, 35, .97);
+  --moniq-dock-shadow: 0 6px 24px rgba(0,0,0,.24);
+  --moniq-dock-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  --moniq-dock-clearance: calc(86px + var(--moniq-dock-bottom));
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --moniq-bg: #f5f5f7;
-  --moniq-card: #ffffff;
-  --moniq-input: #eeeeef;
-  --moniq-text: #171717;
-  --moniq-muted: #666666;
-  --moniq-border: #dedee3;
+  --moniq-bg: #f6f4f0;
+  --moniq-card: #fffefa;
+  --moniq-input: #f0ede7;
+  --moniq-text: #252321;
+  --moniq-muted: #68635c;
+  --moniq-border: #e1ddd5;
+  --moniq-accent-text: color-mix(in srgb, var(--moniq-accent) 48%, #2f2922);
+  --moniq-positive: #206847;
+  --moniq-negative: #a23636;
+  --moniq-dock-bg: rgba(255,254,250,.97);
+  --moniq-dock-shadow: 0 6px 24px rgba(54,44,28,.13);
   color-scheme: light;
 }
 
 body {
   background: var(--moniq-bg);
   color: var(--moniq-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
+.moniq-dock {
+  position: fixed;
+  z-index: 100;
+  bottom: var(--moniq-dock-bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 24px));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px;
+  gap: 2px;
+  border: 1px solid var(--moniq-border);
+  border-radius: 30px;
+  background: var(--moniq-dock-bg);
+  box-shadow: var(--moniq-dock-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.moniq-dock-link {
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 0;
+  color: var(--moniq-muted);
+  text-decoration: none;
+  border-radius: 23px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: color .18s ease, transform .18s ease;
+}
+.moniq-dock-icon {
+  width: 44px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  transition: background-color .18s ease, color .18s ease;
+}
+.moniq-dock-label {
+  font-size: clamp(9px, 2.55vw, 11px);
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.moniq-dock-link[aria-current="page"] {
+  color: var(--moniq-accent-text);
+  font-weight: 700;
+}
+.moniq-dock-link[aria-current="page"] .moniq-dock-icon {
+  background: var(--moniq-accent);
+  color: #20170d;
+}
+.moniq-dock-link[aria-current="page"] .moniq-dock-label { font-weight: 700; }
+.moniq-screen-header > div:first-child { min-width:0; }
+.moniq-dock-link:active { transform: scale(.94); }
+.moniq-dock-link:focus-visible, .moniq-tool-button:focus-visible, .moniq-action:focus-visible {
+  outline: 2px solid var(--moniq-accent-text);
+  outline-offset: 3px;
+}
+.moniq-screen {
+  width: 100%;
+  max-width: 510px;
+  min-width: 0;
+  padding: 18px;
+}
+.moniq-screen-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+}
+.moniq-screen-header h1 { font-size: 28px; margin: 0; font-weight: 700; letter-spacing: -.025em; }
+.moniq-utility-slot, .moniq-utility { display:flex; align-items:center; gap:7px; flex-shrink:0; }
+.moniq-utility-fallback {
+  position: fixed;
+  right: max(12px, calc((100vw - 600px) / 2));
+  bottom: var(--moniq-dock-clearance);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.moniq-utility-fallback .moniq-utility { flex-direction: column; }
+.moniq-tool-button {
+  position: relative;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  cursor:pointer;
+  border:1px solid var(--moniq-border);
+  border-radius: 15px;
+  color: var(--moniq-text);
+  background: var(--moniq-card);
+}
+.moniq-tool-button--assistant { color:var(--moniq-accent-text); }
+.moniq-tool-count {
+  position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 4px;
+  border:1px solid var(--moniq-card); border-radius:20px; background:var(--moniq-accent);
+  color:#20170d; font-size:10px; font-weight:700; display:grid; place-items:center;
+}
+.moniq-dashboard { max-width: 520px; }
+.moniq-brand { color:var(--moniq-accent-text); font-size:15px; font-weight:800; letter-spacing:-.05em; }
+.moniq-balance {
+  background:var(--moniq-card);
+  border:1px solid var(--moniq-border);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:16px;
+}
+.moniq-balance-label { color:var(--moniq-muted); font-size:13px; margin-bottom:5px; }
+.moniq-balance-value { font-size:clamp(28px, 9.5vw, 42px); letter-spacing:-.045em; font-weight:750; line-height:1.15; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; margin-bottom:8px; }
+.moniq-balance-footnote { color:var(--moniq-muted); font-size:11px; line-height:1.4; }
+.moniq-accounts { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid var(--moniq-border); margin-top:17px; padding-top:14px; }
+.moniq-accounts > div { min-width:0; }
+.moniq-amount { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.moniq-flows { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid var(--moniq-border); padding-top:14px; margin-top:14px; }
+.moniq-flows > div { display:flex; align-items:center; gap:9px; min-width:0; }
+.moniq-flow-icon { display:grid; place-items:center; border-radius:12px; width:34px; height:34px; flex-shrink:0; background: var(--moniq-input); }
+.moniq-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+.moniq-action { display:flex; justify-content:center; align-items:center; gap:7px; min-height:49px; padding:10px; text-decoration:none; font-weight:700; font-size:14px; border:1px solid var(--moniq-border); color:var(--moniq-text); background:var(--moniq-card); border-radius:15px; }
+.moniq-action--primary { color:#20170d; background:var(--moniq-accent); border-color:transparent; }
+.moniq-section { border:1px solid var(--moniq-border); border-radius:19px; background:var(--moniq-card); padding:17px; margin-bottom:16px; }
+.moniq-section-title { font-size:16px; font-weight:700; margin:0 0 12px; }
+.moniq-transaction-row { padding:12px 0; border-top:1px solid var(--moniq-border); }
+.moniq-transaction-row:first-of-type { border-top:0; padding-top:2px; }
+.moniq-transaction-row:last-child { padding-bottom:0; }
+.moniq-transaction-row strong { overflow-wrap:anywhere; }
+@media (max-width: 355px) {
+  .moniq-dock { width:calc(100% - 16px); padding:4px; gap:0; }
+  .moniq-dock-icon { width:39px; }
+  .moniq-screen { padding:14px; }
+  .moniq-screen-header h1 { font-size:24px; }
+  .moniq-tool-button { width:36px; height:36px; flex-basis:36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moniq-dock-link, .moniq-dock-icon { transition:none; }
+}
 
 /* Moniq — адаптация под мобильные экраны */
 html {
@@ -484,4 +641,8 @@ body {
 .transaction-date-control input[type="date"]::-webkit-date-and-time-value {
   min-width: 0;
   text-align: left;
+}
+.moniq-utility-slot .moniq-utility { gap: 7px; }
+@media (max-width: 355px) {
+  .moniq-screen-header, .moniq-utility, .moniq-utility-slot .moniq-utility { gap: 5px; }
 }

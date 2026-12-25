@@ -1,38 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import AssistantButton from "@/components/AssistantButton";
-import AdminSupportInboxButton from "@/components/AdminSupportInboxButton";
-import SupportButton from "@/components/SupportButton";
+import MoniqTools from "./MoniqTools";
 
-type Props = {
-  isAdmin: boolean;
-};
-
-export default function FloatingButtonsClient({ isAdmin }: Props) {
+export default function FloatingButtonsClient() {
   const pathname = usePathname();
-
-  const hideOnRoutes = ["/", "/login", "/register", "/admin/support"];
+  const hideOnRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password", "/admin/support", "/assistant", "/support", "/maintenance", "/dashboard", "/analytics", "/goals", "/income", "/expenses"];
   const isTransactionForm = /^\/(income|expenses)\/(new|[^/]+\/edit)$/.test(pathname);
-  const shouldHide = hideOnRoutes.includes(pathname) || isTransactionForm;
-
-  if (shouldHide) {
-    return null;
-  }
-
-  if (isAdmin) {
-    return (
-      <>
-        <AdminSupportInboxButton />
-        <AssistantButton />
-      </>
-    );
-  }
-
-  return (
-    <>
-      <SupportButton />
-      <AssistantButton />
-    </>
-  );
+  if (hideOnRoutes.includes(pathname) || isTransactionForm) return null;
+  return <div className="moniq-utility-fallback"><MoniqTools /></div>;
 }

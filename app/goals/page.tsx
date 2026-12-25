@@ -3,6 +3,7 @@
 import { useMoniqI18n } from "@/lib/moniq-language";
 
 import BottomNav from "@/components/BottomNav";
+import MoniqTools from "@/components/MoniqTools";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -127,17 +128,18 @@ export default function GoalsPage() {
         display: "flex",
         justifyContent: "center",
         fontFamily: "Inter, sans-serif",
-        padding: "20px 0 90px",
+        padding: "10px 0 var(--moniq-dock-clearance)",
       }}
     >
       <div
         style={{
-          width: "390px",
+          width: "100%",
+          maxWidth: "510px",
+          minWidth: 0,
           padding: "18px",
-          borderRadius: "24px",
         }}
       >
-       <h1 style={{ fontSize: "28px", marginBottom: "12px" }}>{msg("Цели")}</h1>
+       <header className="moniq-screen-header"><h1>{msg("Цели")}</h1><div id="moniq-utility-slot" className="moniq-utility-slot"><MoniqTools /></div></header>
 
 
         {loading ? (
@@ -147,8 +149,8 @@ export default function GoalsPage() {
             style={{
               background: "var(--moniq-card)",
               padding: "18px",
-              borderRadius: "22px",
-              border: "1px solid #26262b",
+              borderRadius: "19px",
+              border: "1px solid var(--moniq-border)",
             }}
           >
             <p style={{ color: "var(--moniq-muted)", marginTop: 0 }}>
@@ -180,8 +182,8 @@ export default function GoalsPage() {
                 style={{
                   background: "var(--moniq-card)",
                   padding: "18px",
-                  borderRadius: "22px",
-                  border: "1px solid #26262b",
+                  borderRadius: "19px",
+                  border: "1px solid var(--moniq-border)",
                 }}
               >
                 <div style={{ fontSize: "14px", color: "var(--moniq-muted)", marginBottom: "8px" }}>

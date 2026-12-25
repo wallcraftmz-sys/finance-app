@@ -4,6 +4,7 @@
 import { useMoniqI18n } from "@/lib/moniq-language";
 
 import BottomNav from "@/components/BottomNav";
+import MoniqTools from "@/components/MoniqTools";
 import { formatTransactionDate } from "@/lib/transaction-date";
 
 import Link from "next/link";
@@ -49,7 +50,7 @@ type Props = {
   plan: string;
 };
 
-const COLORS = ["var(--moniq-accent)", "#38bdf8", "#a78bfa", "#34d399", "#fb7185", "#fcd34d"];
+const COLORS = ["var(--moniq-accent)", "#819db2", "#b39bc8", "#82b99a", "#cd8d82", "#c5b479"];
 
 export default function AnalyticsClient({
   expenses,
@@ -208,17 +209,17 @@ export default function AnalyticsClient({
         display: "flex",
         justifyContent: "center",
         fontFamily: "Inter, sans-serif",
-        padding: "20px 0 96px",
+        padding: "10px 0 var(--moniq-dock-clearance)",
       }}
     >
       <div
         style={{
-          width: "100%", maxWidth: "430px", boxSizing: "border-box",
+          width: "100%", maxWidth: "510px", minWidth: 0, boxSizing: "border-box",
           padding: "18px",
           borderRadius: "24px",
         }}
       >
-        <h1 style={{ fontSize: "28px", marginBottom: "8px" }}>{msg("Аналитика")}</h1>
+        <header className="moniq-screen-header"><h1>{msg("Аналитика")}</h1><div id="moniq-utility-slot" className="moniq-utility-slot"><MoniqTools /></div></header>
         <div style={{
           color: "var(--moniq-muted)",
           fontSize: "12px",
@@ -232,8 +233,8 @@ export default function AnalyticsClient({
         <section
           style={{
             background: "var(--moniq-card)",
-            border: "1px solid #26262b",
-            borderRadius: "22px",
+            border: "1px solid var(--moniq-border)",
+            borderRadius: "19px",
             padding: "18px",
             marginBottom: "16px",
           }}
@@ -242,7 +243,7 @@ export default function AnalyticsClient({
             <div
               style={{
                 background: "var(--moniq-input)",
-                border: "1px solid #24242a",
+                border: "1px solid var(--moniq-border)",
                 borderRadius: "16px",
                 padding: "12px",
               }}
@@ -256,7 +257,7 @@ export default function AnalyticsClient({
             <div
               style={{
                 background: "var(--moniq-input)",
-                border: "1px solid #24242a",
+                border: "1px solid var(--moniq-border)",
                 borderRadius: "16px",
                 padding: "12px",
               }}
@@ -270,7 +271,7 @@ export default function AnalyticsClient({
             <div
               style={{
                 background: "var(--moniq-input)",
-                border: "1px solid #24242a",
+                border: "1px solid var(--moniq-border)",
                 borderRadius: "16px",
                 padding: "12px",
               }}
@@ -278,7 +279,7 @@ export default function AnalyticsClient({
               <div style={{ color: "var(--moniq-muted)", fontSize: "12px", marginBottom: "6px" }}>
                 {msg("Баланс")}
               </div>
-              <div style={{ fontWeight: 700, fontSize: "18px", color: "var(--moniq-accent)" }}>
+              <div style={{ fontWeight: 700, fontSize: "18px", color: "var(--moniq-accent-text)" }}>
                 {balance !== null ? formatMoney(balance) : "—"}
               </div>
             </div>
@@ -288,8 +289,8 @@ export default function AnalyticsClient({
         <section
           style={{
             background: "var(--moniq-card)",
-            border: "1px solid #26262b",
-            borderRadius: "22px",
+            border: "1px solid var(--moniq-border)",
+            borderRadius: "19px",
             padding: "18px",
             marginBottom: "16px",
           }}
@@ -299,7 +300,7 @@ export default function AnalyticsClient({
           </div>
 
           {analytics === null ? (
-            <div style={{ color: "var(--moniq-accent)", fontSize: '14px' }}>
+            <div style={{ color: "var(--moniq-accent-text)", fontSize: '14px' }}>
               {msg("Не удалось рассчитать аналитику: курсы валют недоступны.")}
             </div>
           ) : categoryTotals.length === 0 ? (
@@ -327,7 +328,7 @@ export default function AnalyticsClient({
                 </div>
               ) : (
                 <div style={{ position: "relative", width: "100%", height: "170px", margin: "14px auto" }}>
-                  <ResponsiveContainer>
+                  <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 280, height: 170 }}>
                     <PieChart>
                       <Pie
                         data={categoryTotals.map((item) => ({ ...item, name: msg(item.category) }))}
@@ -343,7 +344,7 @@ export default function AnalyticsClient({
                           <Cell key={item.category} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip formatter={(value) => formatMoney(Number(value))} />
+                      <Tooltip contentStyle={{ background: "var(--moniq-card)", color: "var(--moniq-text)", borderColor: "var(--moniq-border)", borderRadius: 10 }} formatter={(value) => formatMoney(Number(value))} />
                     </PieChart>
                   </ResponsiveContainer>
                   <div
@@ -370,7 +371,7 @@ export default function AnalyticsClient({
                     key={item.category}
                     style={{
                       background: "var(--moniq-input)",
-                      border: "1px solid #24242a",
+                      border: "1px solid var(--moniq-border)",
                       borderRadius: "16px",
                       padding: "12px",
                       display: "flex",
@@ -391,7 +392,7 @@ export default function AnalyticsClient({
                       <div style={{ fontWeight: 600 }}>{msg(item.category)}</div>
                     </div>
 
-                    <div style={{ color: "var(--moniq-accent)", fontWeight: 700 }}>{formatMoney(item.amount)}</div>
+                    <div style={{ color: "var(--moniq-accent-text)", fontWeight: 700 }}>{formatMoney(item.amount)}</div>
                   </div>
                 ))}
               </div>
@@ -402,8 +403,8 @@ export default function AnalyticsClient({
           <section
             style={{
               background: "var(--moniq-card)",
-              border: "1px solid #26262b",
-              borderRadius: "22px",
+              border: "1px solid var(--moniq-border)",
+              borderRadius: "19px",
               padding: "18px",
               marginBottom: "16px",
             }}
@@ -439,12 +440,12 @@ export default function AnalyticsClient({
               </div>
             ) : (
               <div style={{ width: "100%", height: "300px" }}>
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 280, height: 300 }}>
                   <BarChart
                     data={monthlyAnalytics}
                     margin={{ top: 10, right: 5, left: -20, bottom: 5 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#333" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--moniq-border)" />
 
                     <XAxis
                       dataKey="month"
@@ -465,14 +466,14 @@ export default function AnalyticsClient({
                     <Bar
                       dataKey="income"
                       name={msg("Доходы")}
-                      fill="var(--moniq-accent)"
+                      fill="var(--moniq-positive)"
                       radius={[5, 5, 0, 0]}
                     />
 
                     <Bar
                       dataKey="expense"
                       name={msg("Расходы")}
-                      fill="#f59e0b"
+                      fill="var(--moniq-accent)"
                       radius={[5, 5, 0, 0]}
                     />
                   </BarChart>
