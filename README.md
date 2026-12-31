@@ -1,5 +1,5 @@
-# Moniq — portfolio demo
+# Independent portfolio demonstration
 
-Independent interactive mockup of selected project flows. Open index.html directly or host only this branch snapshot on a static host. No login, persistent data, external requests, production imports, credentials, database or payment integration. All records are fictional and reset on refresh. This is not a full production clone. Do not merge this branch into main or make the production repository public. Browser-delivered HTML/JS remains inspectable.
+RU / LV / EN. Fictional data only. Open index.html, lv.html or en.html. No authentication, production API, payment or storage. Public portfolio: https://portfolio-production-1a6096aa.up.railway.app
 
-Languages: RU (`index.html`), LV (`lv.html`), EN (`en.html`). All screens and sample data are localized; switching pages resets the demo.
+This is a scenario simulation, not the live application. Do not merge this isolated branch into main.
